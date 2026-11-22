@@ -1,5 +1,7 @@
 ﻿using MoviesAdmin.Models;
 using Microsoft.EntityFrameworkCore;
+
+
 namespace MoviesAdmin.Services
 {
     public class UserSnapshotService : IUserSnapshotService
@@ -35,3 +37,4 @@ namespace MoviesAdmin.Services
             await _context.SaveChangesAsync();
         }
     }
+}
