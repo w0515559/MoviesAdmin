@@ -55,6 +55,19 @@ builder.Services.AddScoped<UserSnapshotService, UserSnapshotService>();
 // Register Azure Blob Service 
 builder.Services.AddScoped<IAzureStorageService, AzureStorageService>();
 
+// CORS 
+const string FrontEndPolicy = "FrontEndPolicy";
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(name: FrontEndPolicy, policy =>
+    {
+        policy.WithOrigins("http://localhost:5173")   // your front end's exact origin
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -67,7 +80,7 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseRouting();
-
+app.UseCors(FrontEndPolicy); // CORS
 app.UseStaticFiles(); // auth0
 app.UseAuthentication();// auth0
 
